@@ -189,17 +189,17 @@ newtype FormParser (names :: [Symbol]) e m a = FormParser
       m (FormResult names e a)
   }
 
-instance (Functor m) => Functor (FormParser names e m) where
+instance Functor m => Functor (FormParser names e m) where
   fmap f (FormParser x) = FormParser $ \v path ->
     fmap (fmap f) (x v path)
 
-instance (Applicative m) => Applicative (FormParser names e m) where
+instance Applicative m => Applicative (FormParser names e m) where
   pure x = FormParser $ \_ _ ->
     pure (Succeeded x)
   (FormParser f) <*> (FormParser x) = FormParser $ \v path ->
     pure (<*>) <*> f v path <*> x v path
 
-instance (Applicative m) => Alternative (FormParser names e m) where
+instance Applicative m => Alternative (FormParser names e m) where
   empty = FormParser $ \_ _ ->
     pure (ParsingFailed Nothing "empty")
   (FormParser x) <|> (FormParser y) = FormParser $ \v path ->
@@ -252,8 +252,11 @@ showFieldName = T.intercalate "." . NE.toList . unFieldName
 type family InSet (n :: Symbol) (ns :: [Symbol]) :: Constraint where
   InSet n '[] =
     TypeError
-      ( 'Text "The name " ':<>: 'ShowType n ':<>: 'Text " is not in the given set."
-          ':$$: 'Text "Either it's a typo or you need to add it to the set first."
+      ( 'Text "The name "
+          ':<>: 'ShowType n
+          ':<>: 'Text " is not in the given set."
+          ':$$: 'Text
+                  "Either it's a typo or you need to add it to the set first."
       )
   InSet n (n : ns) = ()
   InSet n (m : ns) = InSet n ns
@@ -356,7 +359,7 @@ value = FormParser $ \v path ->
 -- > }
 subParser ::
   forall (names :: [Symbol]) e m a.
-  (Monad m) =>
+  Monad m =>
   -- | Field name to descend to
   FieldName names ->
   -- | Subparser
@@ -400,7 +403,7 @@ subParser fieldName p = FormParser $ \v path -> do
 -- @\"password_form\"@ is correctly prepended to the field path).
 withCheck ::
   forall (names :: [Symbol]) e m a s.
-  (Monad m) =>
+  Monad m =>
   -- | Field to assign validation error to
   FieldName names ->
   -- | The check to perform
