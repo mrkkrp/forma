@@ -1,66 +1,82 @@
-cabal-version:   2.4
-name:            forma
-version:         1.2.0
-license:         BSD-3-Clause
-license-file:    LICENSE.md
-maintainer:      Mark Karpov <markkarpov92@gmail.com>
-author:          Mark Karpov <markkarpov92@gmail.com>
-tested-with:     ghc ==9.10.3 ghc ==9.12.4 ghc ==9.14.1
-homepage:        https://github.com/mrkkrp/forma
-bug-reports:     https://github.com/mrkkrp/forma/issues
-synopsis:        Parse and validate forms in JSON format
-description:     Parse and validate forms in JSON format.
-category:        Web
-build-type:      Simple
+cabal-version: 2.4
+name: forma
+version: 1.2.0
+license: BSD-3-Clause
+license-file: LICENSE.md
+maintainer: Mark Karpov <markkarpov92@gmail.com>
+author: Mark Karpov <markkarpov92@gmail.com>
+tested-with:
+  ghc ==9.10.3
+  ghc ==9.12.4
+  ghc ==9.14.1
+
+homepage: https://github.com/mrkkrp/forma
+bug-reports: https://github.com/mrkkrp/forma/issues
+synopsis: Parse and validate forms in JSON format
+description: Parse and validate forms in JSON format.
+category: Web
+build-type: Simple
 extra-doc-files:
-    CHANGELOG.md
-    README.md
+  CHANGELOG.md
+  README.md
 
 source-repository head
-    type:     git
-    location: https://github.com/mrkkrp/forma.git
+  type: git
+  location: https://github.com/mrkkrp/forma.git
 
 flag dev
-    description: Turn on development settings.
-    default:     False
-    manual:      True
+  description: Turn on development settings.
+  default: False
+  manual: True
 
 library
-    exposed-modules:  Web.Forma
-    default-language: GHC2021
-    build-depends:
-        aeson >=2 && <3,
-        base >=4.15 && <5,
-        containers >=0.5 && <0.9,
-        mtl >=2 && <3,
-        text >=0.2 && <2.2
+  exposed-modules: Web.Forma
+  default-language: GHC2021
+  build-depends:
+    aeson >=2 && <3,
+    base >=4.15 && <5,
+    containers >=0.5 && <0.9,
+    mtl >=2 && <3,
+    text >=0.2 && <2.2,
 
-    if flag(dev)
-        ghc-options:
-            -Wall -Werror -Wredundant-constraints -Wpartial-fields
-            -Wunused-packages -haddock -Winvalid-haddock
-
-    else
-        ghc-options: -O2 -Wall
+  if flag(dev)
+    ghc-options:
+      -Wall
+      -Werror
+      -Wredundant-constraints
+      -Wpartial-fields
+      -Wunused-packages
+      -haddock
+      -Winvalid-haddock
+  else
+    ghc-options:
+      -O2
+      -Wall
 
 test-suite tests
-    type:             exitcode-stdio-1.0
-    main-is:          Main.hs
-    hs-source-dirs:   tests
-    default-language: GHC2021
-    build-depends:
-        aeson >=2 && <3,
-        base >=4.15 && <5,
-        containers >=0.5 && <0.9,
-        forma,
-        hspec >=2 && <3,
-        mtl >=2 && <3,
-        text >=0.2 && <2.2
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  hs-source-dirs: tests
+  default-language: GHC2021
+  build-depends:
+    aeson >=2 && <3,
+    base >=4.15 && <5,
+    containers >=0.5 && <0.9,
+    forma,
+    hspec >=2 && <3,
+    mtl >=2 && <3,
+    text >=0.2 && <2.2,
 
-    if flag(dev)
-        ghc-options:
-            -Wall -Werror -Wredundant-constraints -Wpartial-fields
-            -Wunused-packages -haddock -Winvalid-haddock
-
-    else
-        ghc-options: -O2 -Wall
+  if flag(dev)
+    ghc-options:
+      -Wall
+      -Werror
+      -Wredundant-constraints
+      -Wpartial-fields
+      -Wunused-packages
+      -haddock
+      -Winvalid-haddock
+  else
+    ghc-options:
+      -O2
+      -Wall
