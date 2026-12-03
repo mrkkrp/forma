@@ -29,8 +29,7 @@ flag dev
   default: False
   manual: True
 
-library
-  exposed-modules: Web.Forma
+common shared
   default-language: GHC2021
   build-depends:
     aeson >=2 && <3,
@@ -39,9 +38,10 @@ library
     mtl >=2 && <3,
     text >=0.2 && <2.2,
 
+  ghc-options: -Wall
+
   if flag(dev)
     ghc-options:
-      -Wall
       -Werror
       -Wredundant-constraints
       -Wpartial-fields
@@ -49,34 +49,17 @@ library
       -haddock
       -Winvalid-haddock
   else
-    ghc-options:
-      -O2
-      -Wall
+    ghc-options: -O2
+
+library
+  import: shared
+  exposed-modules: Web.Forma
 
 test-suite tests
+  import: shared
   type: exitcode-stdio-1.0
   main-is: Main.hs
   hs-source-dirs: tests
-  default-language: GHC2021
   build-depends:
-    aeson >=2 && <3,
-    base >=4.15 && <5,
-    containers >=0.5 && <0.9,
     forma,
     hspec >=2 && <3,
-    mtl >=2 && <3,
-    text >=0.2 && <2.2,
-
-  if flag(dev)
-    ghc-options:
-      -Wall
-      -Werror
-      -Wredundant-constraints
-      -Wpartial-fields
-      -Wunused-packages
-      -haddock
-      -Winvalid-haddock
-  else
-    ghc-options:
-      -O2
-      -Wall
