@@ -1,10 +1,9 @@
 # Forma
 
-[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](http://opensource.org/licenses/BSD-3-Clause)
+[![License BSD3](https://img.shields.io/badge/license-BSD3-brightgreen.svg)](https://opensource.org/licenses/BSD-3-Clause)
 [![Hackage](https://img.shields.io/hackage/v/forma.svg?style=flat)](https://hackage.haskell.org/package/forma)
-[![Stackage Nightly](http://stackage.org/package/forma/badge/nightly)](http://stackage.org/nightly/package/forma)
-[![Stackage LTS](http://stackage.org/package/forma/badge/lts)](http://stackage.org/lts/package/forma)
-[![CI](https://github.com/mrkkrp/forma/actions/workflows/ci.yaml/badge.svg)](https://github.com/mrkkrp/forma/actions/workflows/ci.yaml)
+[![Stackage Nightly](https://www.stackage.org/package/forma/badge/nightly)](https://www.stackage.org/nightly/package/forma)
+[![Stackage LTS](https://www.stackage.org/package/forma/badge/lts)](https://www.stackage.org/lts/package/forma)
 
 This library provides a tool for validation of forms in the JSON format.
 Sending forms in the JSON format via an AJAX request instead of traditional
